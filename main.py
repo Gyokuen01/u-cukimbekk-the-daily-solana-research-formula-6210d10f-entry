@@ -49,6 +49,9 @@ FORMULA = (
 
 
 def main() -> int:
+    if not 1 <= len(FORMULA) <= 600:
+        print("entry text outside the 1-600 character gate", file=sys.stderr)
+        return 1
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
